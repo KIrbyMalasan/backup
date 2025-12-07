@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Dashboard - Pizza Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🍕 Pizza Paradise - Rider Dashboard</h1>
+            <ul class="nav-menu">
+                <li><a href="#" id="riderName"></a></li>
+                <li><a href="../auth/logout.php" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Rider Dashboard</h2>
+        
+        <div class="rider-stats">
+            <div class="stat-card">
+                <h3>Total Deliveries</h3>
+                <p id="totalDeliveries">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Rating</h3>
+                <p id="riderRating">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Status</h3>
+                <p id="riderStatus">Offline</p>
+            </div>
+        </div>
+
+        <div class="rider-actions">
+            <button class="btn-primary" onclick="changeStatus('available')">Go Online</button>
+            <button class="btn-warning" onclick="changeStatus('offline')">Go Offline</button>
+        </div>
+
+        <h3>Assigned Orders</h3>
+        <div id="assignedOrders"></div>
+    </div>
+
+    <script src="../js/rider.js"></script>
+</body>
+</html>

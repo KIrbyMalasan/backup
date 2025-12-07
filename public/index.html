@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Paradise - Premium Pizza Delivery</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🍕 Pizza Paradise</h1>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#" id="trackOrderLink">Track Order</a></li>
+                <li><a href="#" id="cartLink">Cart (<span id="cartCount">0</span>)</a></li>
+                <li id="userMenu" style="display:none;">
+                    <span id="userName"></span>
+                    <a href="../auth/logout.php" class="btn-logout">Logout</a>
+                </li>
+                <li id="guestMenu">
+                    <a href="login.html" class="btn-primary">Login</a>
+                    <a href="register.html" class="btn-secondary">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero / Promo Section -->
+    <div id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Pizza Paradise!</h2>
+            <p>Authentic Filipino-Italian Flavors Delivered Fresh to Your Door</p>
+            <div class="promo-banner">
+                <h3>🎉 SPECIAL PROMO 🎉</h3>
+                <p>Get 20% OFF on orders above ₱500!</p>
+                <p>Use Code: <strong>PIZZA20</strong></p>
+            </div>
+            <a href="#menu" class="btn-primary btn-large">Order Now</a>
+        </div>
+    </div>
+
+    <!-- Shop Info Section -->
+    <div class="shop-info">
+        <div class="info-container">
+            <div class="info-card">
+                <h3>🚚 Fast Delivery</h3>
+                <p>30-45 minutes average delivery time</p>
+            </div>
+            <div class="info-card">
+                <h3>🌟 Quality Guaranteed</h3>
+                <p>Fresh ingredients, authentic recipes</p>
+            </div>
+            <div class="info-card">
+                <h3>💰 Affordable Prices</h3>
+                <p>Great taste at reasonable prices</p>
+            </div>
+            <div class="info-card">
+                <h3>📱 Easy Ordering</h3>
+                <p>Order anytime, anywhere online</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <div id="menu" class="container">
+        <h2>Our Menu</h2>
+        <div id="products" class="products-grid">
+            <!-- Products loaded via AJAX -->
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+                <p>Delivery Fee: <span id="deliveryFee">₱0.00</span></p>
+                <p class="total">Total: <span id="total">₱0.00</span></p>
+            </div>
+            <button class="btn-primary" onclick="proceedToCheckout()" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <form id="checkoutForm">
+                <input type="text" id="deliveryAddress" placeholder="Delivery Address" required>
+                <textarea id="orderNotes" placeholder="Special Instructions (Optional)"></textarea>
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="cash">Cash on Delivery</option>
+                    <option value="gcash">GCash</option>
+                    <option value="card">Credit/Debit Card</option>
+                </select>
+                <button type="submit" class="btn-primary">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div id="trackingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTracking()">&times;</span>
+            <h2>Track Your Order</h2>
+            <div id="trackingSearch">
+                <input type="number" id="trackOrderId" placeholder="Enter Order ID" required>
+                <button class="btn-primary" onclick="searchTrackingOrder()">Track Order</button>
+            </div>
+            <div id="trackingInfo"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Pizza Paradise. All rights reserved. | Contact: 09XX-XXXX-XXX | Email: info@pizzaparadise.com</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

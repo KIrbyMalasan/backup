@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Registration - Pizza Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🍕 Pizza Paradise - Rider Portal</h1>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-form">
+            <h2>Become a Rider</h2>
+            <form id="riderRegisterForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <input type="text" id="bike_plate" placeholder="Bike Plate Number" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <input type="password" id="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit" class="btn-primary">Register as Rider</button>
+            </form>
+            <p>Already a rider? <a href="rider-login.html">Login here</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('riderRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('name', document.getElementById('name').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('bike_plate', document.getElementById('bike_plate').value);
+            formData.append('password', document.getElementById('password').value);
+            formData.append('confirm_password', document.getElementById('confirm_password').value);
+
+            fetch('../auth/rider_register.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = 'rider-login.html';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>
